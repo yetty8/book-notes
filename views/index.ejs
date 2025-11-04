@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Book Notes</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <h1>Books I've Read</h1>
+
+  <div class="sort-bar">
+    <a href="/?sort=date" class="<%= sort === 'date' ? 'active' : '' %>">Sort by Recency</a>
+    <a href="/?sort=rating" class="<%= sort === 'rating' ? 'active' : '' %>">Sort by Rating</a>
+    <a href="/add" class="add-button">+ Add Book</a>
+  </div>
+
+  <div class="book-list">
+    <% books.forEach(book => { %>
+      <div class="book">
+        <% if (book.cover_id) { %>
+          <img src="https://covers.openlibrary.org/b/id/<%= book.cover_id %>-M.jpg" alt="Book Cover">
+        <% } %>
+        <h3><%= book.title %></h3>
+        <p>by <%= book.author %></p>
+        <p>⭐ <%= book.rating %>/5</p>
+        <p><%= book.review %></p>
+        <p><small>Read on: <%= book.date_read.toDateString() %></small></p>
+        <div class="book-actions">
+          <a href="/edit/<%= book.id %>">Edit</a>
+          <form method="POST" action="/delete/<%= book.id %>?_method=DELETE" style="display:inline;">
+            <button>Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>
