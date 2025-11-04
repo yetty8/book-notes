@@ -17,3 +17,4 @@ A simple web application to track books you've read, rate them, write reviews, a
 - **Frontend:** EJS templates, HTML, CSS  
 - **APIs:** Open Library API (for book covers)  
 - **Dev Tools:** Nodemon for auto-reloading# book-notes
+# book-notes

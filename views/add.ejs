@@ -9,6 +9,13 @@
       background: linear-gradient(to bottom, #f5f5f5, #e0e7ff);
       margin: 0;
       padding: 0;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      
     }
 
     .form-container {
@@ -23,6 +30,8 @@
 
     .form-container:hover {
       transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     h1 {
@@ -34,6 +43,9 @@
 
     .form-group {
       margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     label {
@@ -62,6 +74,10 @@
     textarea {
       min-height: 100px;
       resize: vertical;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 1em;
+      line-height: 1.5;
+      padding: 12px;
     }
 
     button.add-button {
@@ -80,6 +96,8 @@
     button.add-button:hover {
       background: #3a3ac0;
       transform: translateY(-2px);
+      transition: background 0.3s, transform 0.2s;
+      
     }
 
     .back-link {

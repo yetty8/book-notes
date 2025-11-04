@@ -5,6 +5,14 @@ body {
   margin: 0;
   padding: 0;
   color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  box-sizing: border-box;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 header.header {
@@ -15,6 +23,10 @@ header.header {
   color: white;
   padding: 20px 40px;
   box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  
 }
 
 header.header h1 {
@@ -34,6 +46,8 @@ header.header h1 {
 
 .add-book-btn:hover {
   background: #218838;
+  transition: background 0.2s;
+  
 }
 
 .container {
@@ -86,6 +100,8 @@ header.header h1 {
 .book-author {
   margin: 5px 0;
   color: #555;
+  font-size: 0.9rem;
+
 }
 
 .book-rating, .book-review, .book-date {
@@ -97,6 +113,9 @@ header.header h1 {
 /* Buttons */
 .book-actions {
   margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center; 
 }
 
 .book-actions a, .book-actions button {
@@ -108,6 +127,10 @@ header.header h1 {
   font-size: 0.9rem;
   cursor: pointer;
   transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
 }
 
 .edit-btn {
