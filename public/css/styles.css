@@ -1,85 +1,129 @@
+/* General styles */
 body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
-    background-color: #f5f5f5;
-  }
-  
-  h1 {
-    text-align: center;
-  }
-  
-  .sort-bar {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin: 20px 0;
-  }
-  
-  .sort-bar a {
-    padding: 8px 14px;
-    border-radius: 5px;
-    text-decoration: none;
-    background: #ddd;
-    color: #000;
-    transition: background 0.2s;
-  }
-  
-  .sort-bar a:hover {
-    background: #bbb;
-  }
-  
-  .sort-bar a.active {
-    background: #444;
-    color: #fff;
-  }
-  
-  .sort-bar .add-button {
-    background: #28a745;
-    color: #fff;
-    font-weight: bold;
-  }
-  
-  .book-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-  }
-  
-  .book {
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    padding: 10px;
-    width: 220px;
-    text-align: center;
-  }
-  
-  .book img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
-  
-  .book-actions {
-    margin-top: 10px;
-  }
-  
-  .book-actions a, .book-actions button {
-    background: #007bff;
-    color: white;
-    border: none;
-    padding: 5px 8px;
-    margin: 2px;
-    border-radius: 4px;
-    text-decoration: none;
-  }
-  
-  .book-actions button {
-    background: #dc3545;
-  }
-  
-  .book-actions a:hover, .book-actions button:hover {
-    opacity: 0.8;
-  }
-  
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+header.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a90e2;
+  color: white;
+  padding: 20px 40px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+header.header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.add-book-btn {
+  background: #28a745;
+  padding: 10px 20px;
+  border-radius: 5px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.add-book-btn:hover {
+  background: #218838;
+}
+
+.container {
+  padding: 30px 50px;
+}
+
+.no-books {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Grid for books */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* Individual book cards */
+.book-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.book-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.book-info {
+  padding: 15px;
+}
+
+.book-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.book-author {
+  margin: 5px 0;
+  color: #555;
+}
+
+.book-rating, .book-review, .book-date {
+  margin: 3px 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Buttons */
+.book-actions {
+  margin-top: 10px;
+}
+
+.book-actions a, .book-actions button {
+  padding: 6px 12px;
+  margin: 3px 3px 0 0;
+  border-radius: 5px;
+  text-decoration: none;
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.edit-btn {
+  background: #ffc107;
+  color: #fff;
+}
+
+.edit-btn:hover {
+  opacity: 0.8;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: #fff;
+}
+
+.delete-btn:hover {
+  opacity: 0.8;
+}

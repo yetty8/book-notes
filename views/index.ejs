@@ -1,37 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Book Notes</title>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <h1>Books I've Read</h1>
+  <header class="header">
+    <h1>📚 My Book Notes</h1>
+    <a href="/add" class="add-book-btn">➕ Add New Book</a>
+  </header>
 
-  <div class="sort-bar">
-    <a href="/?sort=date" class="<%= sort === 'date' ? 'active' : '' %>">Sort by Recency</a>
-    <a href="/?sort=rating" class="<%= sort === 'rating' ? 'active' : '' %>">Sort by Rating</a>
-    <a href="/add" class="add-button">+ Add Book</a>
-  </div>
-
-  <div class="book-list">
-    <% books.forEach(book => { %>
-      <div class="book">
-        <% if (book.cover_id) { %>
-          <img src="https://covers.openlibrary.org/b/id/<%= book.cover_id %>-M.jpg" alt="Book Cover">
-        <% } %>
-        <h3><%= book.title %></h3>
-        <p>by <%= book.author %></p>
-        <p>⭐ <%= book.rating %>/5</p>
-        <p><%= book.review %></p>
-        <p><small>Read on: <%= book.date_read.toDateString() %></small></p>
-        <div class="book-actions">
-          <a href="/edit/<%= book.id %>">Edit</a>
-          <form method="POST" action="/delete/<%= book.id %>?_method=DELETE" style="display:inline;">
-            <button>Delete</button>
-          </form>
-        </div>
+  <main class="container">
+    <% if (books.length === 0) { %>
+      <p class="no-books">No books added yet. Click "➕ Add New Book" to start your collection!</p>
+    <% } else { %>
+      <div class="book-grid">
+        <% books.forEach(book => { %>
+          <div class="book-card">
+            <div class="book-cover">
+              <% if (book.cover_id) { %>
+                <img src="https://covers.openlibrary.org/b/id/<%= book.cover_id %>-M.jpg" alt="Book Cover">
+              <% } else { %>
+                <img src="https://via.placeholder.com/120x180?text=No+Cover" alt="No Cover">
+              <% } %>
+            </div>
+            <div class="book-info">
+              <h2 class="book-title"><%= book.title %></h2>
+              <p class="book-author">by <strong><%= book.author %></strong></p>
+              <p class="book-rating">⭐ <%= book.rating || "N/A" %>/5</p>
+              <p class="book-review"><%= book.review || "No review yet" %></p>
+              <p class="book-date"><em>Read on: <%= book.date_read.toDateString() %></em></p>
+              <div class="book-actions">
+                <a href="/edit/<%= book.id %>" class="edit-btn">✏️ Edit</a>
+                <form method="POST" action="/delete/<%= book.id %>?_method=DELETE" style="display:inline;">
+                  <button class="delete-btn">🗑️ Delete</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% }) %>
       </div>
-    <% }) %>
-  </div>
+    <% } %>
+  </main>
 </body>
 </html>

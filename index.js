@@ -81,6 +81,6 @@ app.delete("/delete/:id", async (req, res) => {
   res.redirect("/");
 });
 
-app.listen(port, () =>
-  console.log(`Server running at http://localhost:${port}`)
-);
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});

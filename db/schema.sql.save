@@ -1,0 +1,10 @@
+CREATE TABLE books (
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    author TEXT,
+    rating INTEGER,
+    review TEXT,
+    cover_url TEXT,
+    date_read DATE DEFAULT CURRENT_DATE
+);
+
