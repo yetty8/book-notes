@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📚 Book Notes App
 
 A simple web application to track books you've read, rate them, write reviews, and keep a record of reading dates. Built with **Node.js**, **Express**, **PostgreSQL**, **EJS**, and **Axios**.
@@ -17,4 +18,9 @@ A simple web application to track books you've read, rate them, write reviews, a
 - **Frontend:** EJS templates, HTML, CSS  
 - **APIs:** Open Library API (for book covers)  
 - **Dev Tools:** Nodemon for auto-reloading# book-notes
+=======
+# book-notes
+# book-notes
+# book-notes
+>>>>>>> cc8cf793151d981c2052be3b8b5cee75ffccdb03
 # book-notes
