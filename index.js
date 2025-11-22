@@ -16,6 +16,7 @@ const db = new pg.Client({
   user: "rebeccaomer",
   host: "localhost",
   database: "booknotes",
+  password: "yourpassword",
   port: 5432,
 });
 db.connect();
